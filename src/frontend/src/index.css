@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark industrial theme */
+    --background: 0.18 0.005 250;
+    --foreground: 0.93 0.01 250;
+    --card: 0.22 0.008 250;
+    --card-foreground: 0.93 0.01 250;
+    --popover: 0.22 0.008 250;
+    --popover-foreground: 0.93 0.01 250;
+    /* Amber primary */
+    --primary: 0.78 0.16 65;
+    --primary-foreground: 0.12 0.005 250;
+    --secondary: 0.28 0.01 250;
+    --secondary-foreground: 0.85 0.01 250;
+    --muted: 0.26 0.008 250;
+    --muted-foreground: 0.6 0.012 250;
+    --accent: 0.3 0.012 250;
+    --accent-foreground: 0.93 0.01 250;
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+    --border: 0.3 0.01 250;
+    --input: 0.28 0.01 250;
+    --ring: 0.78 0.16 65;
+    --radius: 0.375rem;
+    /* Success / Warning */
+    --success: 0.72 0.18 145;
+    --warning: 0.78 0.16 65;
+    /* Charts */
+    --chart-1: 0.78 0.16 65;
+    --chart-2: 0.65 0.15 200;
+    --chart-3: 0.72 0.18 145;
+    --chart-4: 0.68 0.15 300;
+    --chart-5: 0.6 0.2 25;
+    /* Sidebar */
+    --sidebar: 0.15 0.006 250;
+    --sidebar-foreground: 0.88 0.01 250;
+    --sidebar-primary: 0.78 0.16 65;
+    --sidebar-primary-foreground: 0.12 0.005 250;
+    --sidebar-accent: 0.25 0.01 250;
+    --sidebar-accent-foreground: 0.88 0.01 250;
+    --sidebar-border: 0.28 0.01 250;
+    --sidebar-ring: 0.78 0.16 65;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .text-warning {
+    color: oklch(var(--warning));
+  }
+  .bg-warning\/10 {
+    background-color: oklch(var(--warning) / 0.1);
+  }
+  .border-warning {
+    border-color: oklch(var(--warning));
+  }
+
+  .stat-card-amber {
+    border-top: 3px solid oklch(var(--primary));
+  }
+  .stat-card-blue {
+    border-top: 3px solid oklch(0.65 0.15 200);
+  }
+  .stat-card-green {
+    border-top: 3px solid oklch(0.72 0.18 145);
+  }
+  .stat-card-red {
+    border-top: 3px solid oklch(0.58 0.22 25);
+  }
+
+  .sidebar-active {
+    background-color: oklch(var(--sidebar-accent));
+    color: oklch(var(--primary));
+  }
+
+  .low-stock-row {
+    background-color: oklch(0.58 0.22 25 / 0.07);
+  }
+
+  .low-stock-row:hover {
+    background-color: oklch(0.58 0.22 25 / 0.12);
+  }
+}
